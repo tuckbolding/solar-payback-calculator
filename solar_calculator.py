@@ -23,6 +23,8 @@
 #1. The program estimates Home Solar Payback periods and annual bill savings based on input detailing roof size, electric bills, utility company, and zip code.
 #2. One important function is save_estimate(estimate) and print("Estimate saved to solar_estimates.csv.")to export the data to a csv file that keeps track of the calculations in a file easier to organize. 
 # Another imortant function is def calculate_estimate(roof_sqft, zip_code, monthly_bill, utility, cost_per_watt): It is the main calculation for determining cost savings.
+#3. See above in dev log
+#4. Copilot helped me the most with testing and explaining what the functions were doing to give the end calculation. It helped in every way really.
 
 """Estimate California residential solar production and simple payback."""
 
