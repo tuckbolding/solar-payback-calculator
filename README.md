@@ -11,9 +11,12 @@ python3 solar_calculator.py
 ```
 
 Enter total roof area, a California ZIP code, average monthly electric bill,
-utility (PG&E, SCE, or SDG&E), and installed system cost per watt. The estimate
-can optionally be appended to `solar_estimates.csv` in the current directory.
-Annual bill savings and simple payback are highlighted in the results.
+an optional additional annual expense, utility (PG&E, SCE, or SDG&E), and
+installed system cost per watt. The additional expense is deducted from the
+estimated annual bill savings, so net savings can be zero or negative. The
+estimate can optionally be appended to `solar_estimates.csv` in the current
+directory. Net annual bill savings and simple payback are highlighted in the
+results.
 
 ## Assumptions and limitations
 
@@ -31,10 +34,11 @@ Annual bill savings and simple payback are highlighted in the results.
 - Estimated annual savings are capped at 90% of the entered annual bill to
   account approximately for fixed and non-bypassable charges. Actual bills and
   savings will differ.
-- System cost is the entered gross installed cost. The simple payback excludes
+- System cost is the entered gross installed cost. Additional annual expenses
+  are optional and should be entered separately; the simple payback excludes
   financing, maintenance, degradation, tax incentives, utility fixed charges,
-  and future rate changes. It is an estimate, not financial or installation
-  advice.
+  and future rate changes unless included in that expense input. It is an
+  estimate, not financial or installation advice.
 
 ## Tests
 
