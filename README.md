@@ -13,6 +13,7 @@ python3 solar_calculator.py
 Enter total roof area, a California ZIP code, average monthly electric bill,
 utility (PG&E, SCE, or SDG&E), and installed system cost per watt. The estimate
 can optionally be appended to `solar_estimates.csv` in the current directory.
+Annual bill savings and simple payback are highlighted in the results.
 
 ## Assumptions and limitations
 

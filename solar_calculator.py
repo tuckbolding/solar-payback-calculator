@@ -5,7 +5,7 @@
 # The project must include at least 5 of the following 7 programming features: User input,if, elif, or else decisions, A loop, At least 3 functions that are part of your program, A list or dictionary, Reading/writing a file or working with data, Input validation or error handling
 # The program should also contain multiple features instead of doing one simple calculation.
 # Copilot Prompt 2: 
-#
+# Would you please include a feature that highlights the annual_savings and payback_years for the csv the data is exported too by option.
 # Copilot Prompt 3:
 #
 # Copilot Prompt 4:
@@ -20,6 +20,11 @@
 #
 # One feature of my project that I am most proud of:
 
+#1. The program estimates Home Solar Payback periods and annual bill savings based on input detailing roof size, electric bills, utility company, and zip code.
+#2. One important function is save_estimate(estimate) and print("Estimate saved to solar_estimates.csv.")to export the data to a csv file that keeps track of the calculations in a file easier to organize. 
+# Another imortant function is def calculate_estimate(roof_sqft, zip_code, monthly_bill, utility, cost_per_watt): It is the main calculation for determining cost savings.
+#3. A Problem I encountered when doing this project was pressing the wrong button when doing the initial commit and push and so I had to start over with a new repository. Additionally, I renamed the repository from "final python project" to "solar-payback-calculator" to be more accurate.
+#4. 
 """Estimate California residential solar production and simple payback."""
 
 import csv
@@ -135,6 +140,26 @@ def save_estimate(estimate, file_path="solar_estimates.csv"):
         writer.writerow({"timestamp": datetime.now().astimezone().isoformat(), **estimate})
 
 
+def display_estimate(estimate):
+    """Print the estimate, emphasizing annual savings and payback."""
+    print("\nEstimated results (illustrative, not a quote):")
+    print(f"  System size: {estimate['system_kw']:.1f} kW")
+    print(f"  Annual solar production: {estimate['annual_production_kwh']:,.0f} kWh")
+    print(
+        f"  >>> Estimated annual bill savings: "
+        f"${estimate['annual_savings']:,.0f} <<<"
+    )
+    print(f"  Estimated system cost: ${estimate['system_cost']:,.0f}")
+    if estimate["payback_years"] is None:
+        print("  >>> Simple payback: unavailable <<<")
+    else:
+        print(f"  >>> Simple payback: {estimate['payback_years']:.1f} years <<<")
+    print(
+        f"  Assumed export credit: ${estimate['export_rate']:.2f}/kWh "
+        "(flat estimate; actual net-billing credits vary by hour and season)"
+    )
+
+
 def main():
     print("California Home Solar Payback Calculator")
     roof_sqft = prompt_number("Total roof area (square feet): ", 1)
@@ -165,19 +190,7 @@ def main():
         roof_sqft, zip_code, monthly_bill, utility, cost_per_watt
     )
 
-    print("\nEstimated results (illustrative, not a quote):")
-    print(f"  System size: {estimate['system_kw']:.1f} kW")
-    print(f"  Annual solar production: {estimate['annual_production_kwh']:,.0f} kWh")
-    print(f"  Estimated annual bill savings: ${estimate['annual_savings']:,.0f}")
-    print(f"  Estimated system cost: ${estimate['system_cost']:,.0f}")
-    if estimate["payback_years"] is None:
-        print("  Simple payback: unavailable")
-    else:
-        print(f"  Simple payback: {estimate['payback_years']:.1f} years")
-    print(
-        f"  Assumed export credit: ${estimate['export_rate']:.2f}/kWh "
-        "(flat estimate; actual net-billing credits vary by hour and season)"
-    )
+    display_estimate(estimate)
 
     save_answer = input("Append this estimate to solar_estimates.csv? (y/n): ").strip().lower()
     if save_answer in {"y", "yes"}:
