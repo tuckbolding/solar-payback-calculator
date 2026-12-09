@@ -1,3 +1,25 @@
+# AI DEVELOPMENT LOG
+#
+# Copilot Prompt 1: I would like to build a California home solar payback calculator using Python.
+# I need to be able to enter a roof's size, location, and electric bill. The program should then estimate solar production, savings under California's current net-billing rules, and the payback period.
+# The project must include at least 5 of the following 7 programming features: User input,if, elif, or else decisions, A loop, At least 3 functions that are part of your program, A list or dictionary, Reading/writing a file or working with data, Input validation or error handling
+# The program should also contain multiple features instead of doing one simple calculation.
+# Copilot Prompt 2: 
+#
+# Copilot Prompt 3:
+#
+# Copilot Prompt 4:
+#
+# Copilot Prompt 5:
+#
+# One problem or bug I encountered:
+#
+# How I fixed it:
+#
+# One change I made myself without Copilot:
+#
+# One feature of my project that I am most proud of:
+
 """Estimate California residential solar production and simple payback."""
 
 import csv
