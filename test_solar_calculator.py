@@ -42,6 +42,17 @@ class SolarCalculatorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_estimate(500, "93103", 400, "PG&E", 3.00, -1)
 
+    def test_zero_bill_roof_area_or_cost_per_watt_is_rejected(self):
+        cases = {
+            "monthly_bill": (500, "93103", 0, "PG&E", 3.00),
+            "roof_sqft": (0, "93103", 400, "PG&E", 3.00),
+            "cost_per_watt": (500, "93103", 400, "PG&E", 0),
+        }
+        for field, args in cases.items():
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    calculate_estimate(*args)
+
     def test_invalid_or_unmapped_zip_is_rejected(self):
         for zip_code in ("12345", "9000", "97001"):
             with self.subTest(zip_code=zip_code):

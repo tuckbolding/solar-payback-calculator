@@ -10,13 +10,13 @@
 # It is not possible in the current calculator but in real life could happen if ongoing or other charges outweigh the bill savings.
 # Copilot Prompt 4: please add an input to add optional additional expenses that would allow the bill savings to become 0 or less 
 # It added an optional additional annual expenses input, defaulting to $0 to make it more realistic.
-# Copilot Prompt 5:
+# Copilot Prompt 5: help suggest a change i could make myself without your help that has low risk of breaking the program and would be a good learning experience for me.
 #
 # One problem or bug I encountered: Pressing the wrong button when doing the initial commit and push and so I had to start over with a new repository. Additionally, I renamed the repository from "final python project" to "solar-payback-calculator" to be more accurate.
 #
 # How I fixed it: Started over with new repository and renamed to reflect accuracy.
 #
-# One change I made myself without Copilot: 
+# One change I made myself without Copilot: Added an additional test that validates the calculator rejecting the inputs of a zero monthly bill, zero roof area, and zero cost per watt.
 #
 # One feature of my project that I am most proud of: The ability to save the calculations to a spreadsheet and for it to work without any problems.
 
